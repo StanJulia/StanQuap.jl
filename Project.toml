@@ -16,7 +16,7 @@ StanBase = "4"
 StanOptimize = "4"
 StanSample = "7, 8"
 StatsBase = "0.34"
-julia = "^1"
+julia = "1.10"
 
 [deps]
 CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
