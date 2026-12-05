@@ -85,6 +85,32 @@ end
 
 """
 
+Names of the variables declared in the `parameters` block of a Stan program.
+Returns an empty vector if no `parameters` block is found.
+
+$(SIGNATURES)
+
+Not exported
+"""
+function stan_parameter_names(model::AbstractString)
+    src = replace(model, r"/\*.*?\*/"s => " ")
+    src = replace(src, r"//[^\n]*" => " ")
+    m = match(r"(?:^|[};])\s*parameters\s*\{([^{}]*)\}", src)
+    m === nothing && return String[]
+    pnames = String[]
+    for decl in split(m.captures[1], ';')
+        d = replace(decl, r"<[^<>]*>" => " ")
+        while occursin(r"\[[^\[\]]*\]", d)
+            d = replace(d, r"\[[^\[\]]*\]" => " ")
+        end
+        ids = collect(eachmatch(r"[A-Za-z_][A-Za-z0-9_]*", d))
+        isempty(ids) || push!(pnames, last(ids).match)
+    end
+    pnames
+end
+
+"""
+
 Compute the quadratic approximation to the posterior distribution.
 
 $(SIGNATURES)
@@ -98,7 +124,15 @@ function quap(
 
     samples = read_samples(sm_sam, :dataframe)
     
+    # Approximate over the model's parameters only. Transformed parameters
+    # and generated quantities are functions of the parameters, so including
+    # them makes the covariance matrix singular.
     n = Symbol.(names(samples))
+    pnames = stan_parameter_names(sm_sam.model)
+    if !isempty(pnames)
+        keep = filter(c -> first(split(String(c), '.')) in pnames, n)
+        isempty(keep) || (n = keep)
+    end
     coefnames = tuple(n...,)
     c = [optim[Symbol(coefname)][1] for coefname in coefnames]
     cvals = reshape(c, 1, length(n))
