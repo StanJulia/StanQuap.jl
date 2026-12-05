@@ -1,16 +1,16 @@
 authors = ["Rob J Goedman <goedman@icloud.com>"]
 name = "StanQuap"
 uuid = "e4723793-2808-4fc5-8a98-c57f4c160c53"
-version = "4.5.0"
+version = "4.6.0"
 
 [compat]
-CSV = "0.10"
+CSV = "0.10, 1"
 DataFrames = "1"
 Distributions = "0.25"
-DocStringExtensions = "0.9"
+DocStringExtensions = "0.9, 0.10"
 MonteCarloMeasurements = "1.0"
 NamedTupleTools = "0.14"
-OrderedCollections = "1.4"
+OrderedCollections = "1.4, 2"
 Reexport = "1.2"
 StanBase = "4"
 StanOptimize = "4"
