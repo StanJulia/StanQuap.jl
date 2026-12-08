@@ -1,22 +1,7 @@
-authors = ["Rob J Goedman <goedman@icloud.com>"]
 name = "StanQuap"
 uuid = "e4723793-2808-4fc5-8a98-c57f4c160c53"
 version = "4.6.0"
-
-[compat]
-CSV = "0.10, 1"
-DataFrames = "1"
-Distributions = "0.25"
-DocStringExtensions = "0.9, 0.10"
-MonteCarloMeasurements = "1.0"
-NamedTupleTools = "0.14"
-OrderedCollections = "1.4, 2"
-Reexport = "1.2"
-StanBase = "4"
-StanOptimize = "4"
-StanSample = "7, 8"
-StatsBase = "0.34"
-julia = "1.10"
+authors = ["Rob J Goedman <goedman@icloud.com>"]
 
 [deps]
 CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
@@ -33,6 +18,22 @@ StanOptimize = "fbd8da12-e93d-5a64-9231-612a0707ab99"
 StanSample = "c1514b29-d3a0-5178-b312-660c88baa699"
 Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
 StatsBase = "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
+
+[compat]
+CSV = "0.10, 1"
+DataFrames = "1"
+Distributions = "0.25"
+DocStringExtensions = "0.9, 0.10"
+MonteCarloMeasurements = "1.0"
+NamedTupleTools = "0.14"
+OrderedCollections = "1.4, 2"
+Reexport = "1.2"
+StanBase = "4"
+StanOptimize = "4"
+StanSample = "7, 8"
+Statistics = "1"
+StatsBase = "0.34"
+julia = "1.10"
 
 [extras]
 CPUSummary = "2a0fbf3d-bb9c-48f3-b0a9-814d99fd7ab9"
