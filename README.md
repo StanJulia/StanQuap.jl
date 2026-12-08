@@ -2,7 +2,7 @@
 
 | **Project Status**          | **Documentation** | **Build Status** |
 |:---------------------------:|:-----------------:|:----------------:|
-|![][project-status-img] | [![][docs-dev-img]][docs-dev-url] | ![][CI-build] |
+|![][project-status-img] | [![][docs-stable-img]][docs-stable-url] [![][docs-dev-img]][docs-dev-url] | ![][CI-build] |
 
 [docs-dev-img]: https://img.shields.io/badge/docs-dev-blue.svg
 [docs-dev-url]: https://stanjulia.github.io/StanQuap.jl/dev
