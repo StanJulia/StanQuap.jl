@@ -2,5 +2,9 @@
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
 StanQuap = "e4723793-2808-4fc5-8a98-c57f4c160c53"
 
+[sources.StanQuap]
+path = ".."
+
 [compat]
-Documenter = "~0.24"
+Documenter = "1"
+StanQuap = "4"
